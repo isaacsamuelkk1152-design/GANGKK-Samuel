@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Truth Clash Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #ff4081;
+    }
+    #questionDisplay {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #ff4081;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 18px;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e73370;
+    }
+    #scoreboard {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Truth Clash Online</h1>
+<button onclick="nextChallenge()">Get Challenge</button>
+
+<div id="questionDisplay">Press the button to start.</div>
+
+<div id="scoreboard"></div>
+
+<script>
+const challenges = [
+  "Truth: What is your biggest secret?",
+  "Guess: Who in the room talks the most?",
+  "Dare: Sing your favorite song for 10 seconds!",
+  "Truth: Have you ever lied to a best friend?",
+  "Guess: Who here would survive longest in the wild?",
+  "Dare: Make the funniest face you can!",
+  "Truth: What’s the most embarrassing thing you’ve done?",
+  "Guess: Who spends the most time on their phone?",
+  "Dare: Dance like a robot for 10 seconds!",
+  "Truth: Who do you have a secret crush on?",
+  "Guess: Who here tells the worst jokes?",
+  "Dare: Say the alphabet backward as fast as possible!",
+  "Truth: What is one thing you’d never want your parents to find out?",
+  "Guess: Who is the best dancer here?",
+  "Dare: Imitate someone famous for 10 seconds!"
+];
+
+let scores = {};
+let players = [];
+
+function nextChallenge() {
+  const randomIndex = Math.floor(Math.random() * challenges.length);
+  document.getElementById("questionDisplay").textContent = challenges[randomIndex];
+  updateScoreboard();
+}
+
+function updateScoreboard() {
+  let html = "<h3>Scoreboard</h3>";
+  if (Object.keys(scores).length === 0) {
+    html += "No scores yet.";
+  } else {
+    for (let p in scores) {
+      html += `${p}: ${scores[p]} points<br>`;
+    }
+  }
+  document.getElementById("scoreboard").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
